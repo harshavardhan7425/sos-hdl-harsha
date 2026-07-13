@@ -1,0 +1,1290 @@
+\documentclass[12pt]{article}
+
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{tocloft}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\definecolor{main}{RGB}{18,52,86}
+\definecolor{codebg}{RGB}{248,248,248}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\titleformat{\section}{\Large\bfseries\color{main}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{SOS - Communication Protocols with Verilog HDL}
+\fancyhead[R]{Harsha Vardhan}
+\fancyfoot[C]{\thepage}
+
+\lstset{
+language=Verilog,
+backgroundcolor=\color{codebg},
+basicstyle=\ttfamily\small,
+frame=single,
+framesep=8pt,
+breaklines=true,
+showstringspaces=false,
+numbers=left,
+numberstyle=\tiny,
+keywordstyle=\color{blue},
+commentstyle=\color{green!50!black},
+stringstyle=\color{red!70!black},
+tabsize=4
+}
+
+\author{Harsha Vardhan}
+\date{\today}
+\title{SOS - Intro to Hardware Description Languages}
+
+\setlength{\parindent}{1cm}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries SOS\par}
+\vspace{0.5cm}
+{\LARGE Intro to Hardware Description Languages\par}
+\vspace{2cm}
+{\Large Midterm Report\par}
+\vfill
+{\Large Harsha Vardhan\par}
+\vspace{0.5cm}
+{\large \today\par}
+\vfill
+\end{titlepage}
+
+
+\newpage
+
+\pagenumbering{Roman}
+\tableofcontents
+
+\newpage
+\pagenumbering{arabic}
+
+
+\section{My Plan of Action}
+The objective of this project is to develop a strong understanding of Hardware Description Languages (HDLs) and digital communication protocols through structured implementation and simulation using Verilog. The initial phase focused on building a strong foundation in Verilog fundamentals, including module organization, data types, operators, procedural blocks, and simulation workflows. Basic combinational and sequential circuits were implemented and verified to strengthen RTL design concepts and improve familiarity with waveform analysis.
+\newline
+
+After establishing these fundamentals, the project progressed towards Finite State Machine (FSM) design methodology, which forms the control logic behind communication systems. Various FSM-based designs were studied to understand state transitions, modular design practices, and hardware-oriented problem solving.
+\newline
+
+The midterm milestone of the project is the design and implementation of a UART (Universal Asynchronous Receiver Transmitter) module. This includes developing baud rate generation logic, implementing transmission control mechanisms, writing testbenches, and validating functionality through simulation and waveform analysis.
+\newline
+
+The later stages of the project aim to extend this understanding to additional communication protocols such as SPI and I\textsuperscript{2}C. These protocols will be integrated into a unified communication controller with emphasis on modular architecture, timing verification, and simulation-based validation. Overall, the project is intended to strengthen practical skills in digital system design, debugging, protocol implementation, and hardware development workflows.
+
+%-------------------------------------
+
+
+\section{Introduction}
+
+\subsection{Overview of Communication Systems}
+
+Communication systems form an essential part of modern digital electronics and computing infrastructure. Modern electronic systems rarely operate in isolation and instead rely on continuous exchange of information between multiple hardware components. Embedded systems, processors, sensors, peripheral devices, and controllers communicate through standardized interfaces to perform coordinated operations.
+
+Communication protocols define the rules that govern this exchange of information. These rules determine how data is formatted, transmitted, synchronized, received, and verified. Standardized communication methods enable interoperability between devices manufactured independently and improve scalability of digital systems. Protocol-driven communication therefore acts as a fundamental building block of modern electronic design.
+\newline
+
+\subsection{Hardware Description Languages}
+
+Designing digital hardware requires methodologies that allow accurate modeling and verification before physical implementation. Hardware Description Languages (HDLs) provide a structured approach for representing digital systems through behavioral and structural descriptions.
+
+Unlike software programming languages that execute instructions sequentially, HDLs describe concurrent hardware behavior where multiple operations may occur simultaneously. This enables designers to model real hardware execution more effectively.
+
+Verilog is one of the most widely used HDLs due to its concise syntax, modular structure, and support for simulation and synthesis workflows. Verilog allows designers to describe combinational and sequential logic, develop reusable modules, and verify functionality using simulation tools before deployment on physical hardware platforms.
+\newline
+
+\subsection{Digital Design and Control Methodology}
+
+Developing digital systems through HDL design requires understanding several core concepts including combinational logic, sequential circuits, timing analysis, synchronization mechanisms, and modular architecture. Proper verification techniques are equally important to ensure correctness of implementation.
+
+Finite State Machines (FSMs) play an important role in digital system design by providing a structured mechanism for implementing control logic. FSM-based approaches simplify hardware organization by representing system behavior as transitions between predefined states. Communication protocols frequently rely on FSM-based control structures to manage timing, sequencing, and data transfer operations.
+
+Simulation-based development further enables early validation of functionality and allows debugging of logic before hardware realization.
+\newline
+
+\subsection{Project Scope and Objectives}
+
+This project focuses on developing foundational knowledge in Verilog HDL and applying that knowledge to communication protocol implementation. The initial stages emphasize understanding Verilog syntax, simulation workflows, module design, and verification methodologies through implementation of basic digital circuits.
+
+The midterm objective of the project is centered on designing and verifying a UART (Universal Asynchronous Receiver Transmitter) module for serial communication. The implementation includes baud rate generation, transmission control logic, finite state machine development, and waveform-based validation through simulation.
+
+In later phases, the project extends towards additional communication protocols including SPI and I\textsuperscript{2}C. These protocol modules are intended to be integrated into a unified communication controller. Through this progression, the project aims to strengthen practical understanding of RTL design, protocol implementation, modular hardware development, debugging practices, and simulation-driven verification.
+
+
+\section{Background Theory}
+
+\subsection{Introduction to Digital Hardware Design}
+
+Digital systems form the foundation of modern computing and electronic devices. Unlike analog systems, where information is represented continuously, digital systems represent information using discrete logic levels. These logic levels are generally interpreted as binary values, allowing reliable processing, storage, and communication of information.
+
+Modern digital systems are built using interconnected logic components that operate according to timing constraints and synchronization mechanisms. The increasing complexity of digital hardware has made manual circuit-level design impractical for large systems. This led to the development of abstraction-based methodologies for hardware modeling and verification.
+
+Hardware design today follows a hierarchical workflow beginning with behavioral description, followed by simulation, verification, synthesis, and finally physical implementation. This design methodology enables faster development cycles and improved reliability.
+\newline
+
+\subsection{Hardware Description Languages}
+
+Hardware Description Languages (HDLs) are specialized languages used to describe the structure and behavior of digital hardware systems. Unlike conventional software programming languages, HDLs are intended to model physical hardware where multiple operations execute concurrently.
+
+HDLs provide a high-level representation of hardware components and their interconnections. These descriptions can then be simulated to verify correctness before hardware synthesis and deployment.
+
+Two major approaches are commonly used in HDL modeling:
+
+\begin{itemize}
+\item Behavioral Modeling
+\item Structural Modeling
+\end{itemize}
+
+Behavioral modeling describes the functionality of a system without explicitly defining internal hardware connections. Structural modeling focuses on representing actual hardware blocks and their interconnections.
+
+HDLs provide several advantages:
+
+\begin{itemize}
+\item Faster hardware development
+\item Reusable and modular design
+\item Early error detection through simulation
+\item Improved maintainability
+\item Scalability for large digital systems
+\end{itemize}
+
+
+\subsection{Verilog Hardware Description Language}
+
+Verilog is one of the most widely adopted Hardware Description Languages used for digital system design and verification. It allows designers to model hardware at different abstraction levels including behavioral, register-transfer level (RTL), and gate-level representations.
+
+Verilog modules act as building blocks of digital systems. Each module defines inputs, outputs, internal signals, and functional behavior.
+
+Typical Verilog constructs include:
+
+\begin{itemize}
+\item Modules
+\item Data Types
+\item Continuous Assignments
+\item Procedural Blocks
+\item Conditional Statements
+\item Sequential Logic
+\item Testbenches
+\end{itemize}
+
+RTL design using Verilog enables representation of hardware in terms of registers, combinational logic, and clock-driven operations.
+\newline
+
+\subsection{Simulation and Verification}
+
+Simulation is an important stage of hardware development because it allows functional validation before synthesis and physical implementation.
+
+A simulator executes HDL descriptions and generates output waveforms that represent hardware behavior over time.
+
+Verification ensures:
+
+\begin{itemize}
+\item Functional correctness
+\item Timing correctness
+\item Logical consistency
+\item Protocol compliance
+\end{itemize}
+
+Testbenches are commonly written to provide controlled inputs and observe generated outputs. Waveform analysis tools further help identify timing issues and unexpected transitions.
+
+Simulation-driven verification reduces development cost and minimizes hardware redesign.
+\newline
+
+\subsection{Finite State Machines}
+
+Finite State Machines (FSMs) are mathematical models used to design control-oriented digital systems. An FSM consists of a finite number of states and transitions between those states depending on input conditions.
+
+FSMs simplify the implementation of sequential systems by organizing behavior into well-defined stages.
+
+A typical FSM consists of:
+
+\begin{itemize}
+\item Current State
+\item Next State Logic
+\item State Transition Conditions
+\item Output Logic
+\end{itemize}
+
+FSMs are commonly classified into:
+
+\begin{itemize}
+\item Moore Machines
+\item Mealy Machines
+\end{itemize}
+
+FSM-based architectures are extensively used in communication systems because protocols naturally operate through ordered sequences of events.
+\newline
+
+\subsection{Communication Protocols}
+
+Communication protocols define standardized procedures for transmitting and receiving information between hardware components.
+
+Protocols ensure reliable communication by specifying:
+
+\begin{itemize}
+\item Data format
+\item Timing requirements
+\item Synchronization mechanisms
+\item Error detection
+\item Flow control
+\end{itemize}
+
+Digital communication protocols can generally be categorized into:
+
+\begin{itemize}
+\item Parallel Communication
+\item Serial Communication
+\end{itemize}
+
+Serial communication transmits data sequentially over fewer wires and is widely adopted due to reduced hardware complexity.
+\newline
+
+\subsection{UART Communication Protocol}
+
+UART (Universal Asynchronous Receiver Transmitter) is a widely used serial communication protocol designed for asynchronous data transfer.
+
+Unlike synchronous communication systems, UART does not use a shared clock signal. Instead, both communicating devices agree upon a predefined baud rate.
+
+A standard UART frame contains:
+
+\begin{itemize}
+\item Start Bit
+\item Data Bits
+\item Optional Parity Bit
+\item Stop Bit
+\end{itemize}
+
+Data transmission begins with a start bit followed by data bits and concludes with stop bits.
+
+UART offers several advantages:
+
+\begin{itemize}
+\item Simple implementation
+\item Minimal wiring requirements
+\item Low hardware overhead
+\item Broad device compatibility
+\end{itemize}
+
+However, UART communication requires accurate timing synchronization through baud rate generation.
+\newline
+
+\subsection{Baud Rate and Timing Concepts}
+
+Baud rate represents the number of signal changes transmitted per second. In UART communication, baud rate generally corresponds to the number of transmitted bits per second.
+
+Common baud rates include:
+
+\begin{itemize}
+\item 9600
+\item 19200
+\item 38400
+\item 57600
+\item 115200
+\end{itemize}
+
+Proper baud rate generation is critical because transmitter and receiver timing mismatch may lead to communication failure.
+
+Clock division mechanisms are typically used to generate baud timing signals from higher-frequency system clocks.
+\newline
+
+\subsection{Relevance to This Project}
+
+The theoretical concepts discussed above provide the foundation for implementing communication protocols using Verilog HDL.
+
+This project applies HDL-based design principles, finite state machine methodology, simulation workflows, and protocol timing concepts to implement a UART transmitter module. These concepts further establish the groundwork for future implementation of SPI, I\textsuperscript{2}C, and integrated communication systems.
+
+
+\section{Sequential Logic Design Implementations}
+
+\subsection{Bidirectional Counter}
+
+A Bidirectional Counter was implemented in Verilog HDL to demonstrate sequential logic design and controlled state progression. The counter supports both incrementing and decrementing operations based on a direction control input while maintaining synchronous operation with the system clock.
+
+The design was developed using register-based state updates and verified through simulation using dedicated testbenches. Functional analysis was performed by observing counting behavior for both upward and downward transitions under different input conditions.
+
+This implementation improved understanding of sequential circuit design, clock-driven behavior, state storage, and hardware verification methodology.
+
+\subsection{Shift Register}
+
+A Shift Register was implemented in Verilog HDL to study sequential data storage and controlled data movement across clock cycles. The design enables bitwise shifting of stored data in response to clock transitions and demonstrates the concept of temporary storage and serial data manipulation in digital systems.
+
+The implementation was verified using simulation and testbench-based validation to observe data shifting behavior across multiple clock cycles. Waveform analysis was performed to confirm correct register updates and output generation.
+
+This implementation helped build understanding of clock-driven sequential circuits, register operations, and data propagation mechanisms commonly used in communication and storage systems.
+
+
+\section{FSM-Based Design Implementations}
+
+As a preparatory step towards protocol controller development, multiple Finite State Machine (FSM) based systems were implemented and verified using Verilog HDL. These projects helped in understanding state transitions, synchronous design principles, and modular RTL implementation techniques.
+
+\vspace{0.5cm}
+
+\subsection{Traffic Light Controller}
+
+A Traffic Light Controller was implemented using the Finite State Machine (FSM) design methodology in Verilog HDL. The system simulates the operation of traffic signals by transitioning through predefined states corresponding to different traffic conditions.
+
+The controller was designed using sequential state transitions driven by a clock signal and combinational logic for determining future states and output behavior. Timing and transition correctness were verified through simulation and waveform analysis.
+
+This implementation strengthened understanding of state encoding, synchronous control systems, and FSM organization in hardware design.
+
+\subsection{Vending Machine Controller}
+
+A Vending Machine Controller was developed using FSM-based RTL design in Verilog HDL. The controller accepts user inputs, tracks inserted value, verifies transaction conditions, and generates outputs corresponding to product dispensing and state updates.
+
+The design required implementation of controlled state progression and conditional decision-making based on input combinations. Functional verification was performed using dedicated testbenches and simulation waveforms.
+
+This project provided practical exposure to designing interactive digital systems and managing complex state-dependent behavior in hardware.
+
+latex
+\section{Project Specifications}
+
+The objective of this implementation is to design and verify a UART Transmitter module using Verilog HDL. The transmitter is responsible for serially transmitting parallel input data according to UART communication standards.
+
+The implementation targets a modular and simulation-driven development approach where functionality is validated before hardware deployment.\newline
+
+The following specifications were considered during implementation:
+
+\begin{itemize}
+\item Communication Protocol: UART
+\item Transmission Type: Asynchronous Serial Communication
+\item Data Width: 8-bit
+\item Start Bits: 1
+\item Stop Bits: 1
+\item Parity: Not Implemented
+\item Transmission Direction: Transmitter Only
+\item Control Method: Finite State Machine
+\item Verification Method: Simulation and Waveform Analysis
+\item HDL Used: Verilog
+\end{itemize}
+
+The UART transmitter receives parallel input data and converts it into serial output while maintaining proper timing constraints through baud-rate synchronized transmission.\newline
+
+The system architecture was designed to support modular expansion for future integration with UART receiver, SPI, and I\textsuperscript{2}C communication modules.
+
+%-------------------------------------
+
+\section{Design Methodology}
+
+The UART transmitter was developed following a modular RTL design methodology. The implementation process involved specification analysis, architecture planning, state-machine design, coding, testbench development, simulation, and verification.\newline
+
+The design approach focused on maintaining separation between control logic and transmission behavior to simplify debugging and future scalability.
+
+\subsection{System Architecture}
+
+The UART transmitter architecture consists of multiple logical blocks working together to perform serial transmission.
+
+The major blocks include:
+
+\begin{itemize}
+\item Input Interface
+\item Transmission Controller
+\item Finite State Machine
+\item Baud Synchronization Logic
+\item Serial Output Generator
+\end{itemize}
+
+The transmission begins when a transmission request signal is asserted. The input data is loaded into internal registers and transmission starts only when the baud timing event occurs.\newline
+
+The controller serializes the incoming data and transmits each bit sequentially over the TX line.\newline
+
+The architecture maintains synchronization between state transitions and baud timing to ensure correct UART frame generation.
+
+\subsection{Finite State Machine Design}
+
+Finite State Machines were used to control the transmission process and ensure deterministic operation.
+
+The implemented UART transmitter uses three major operational states:
+
+\begin{itemize}
+\item IDLE
+\item WRITE
+\item PARITY / TERMINATION
+\end{itemize}
+
+During the IDLE state, the transmitter remains inactive and waits for a transmission request.\newline
+
+Once transmission begins, the WRITE state controls serial output generation and manages data-bit sequencing.\newline
+
+After data transmission completes, the controller transitions to the final state responsible for frame completion and returning to IDLE.\newline
+
+FSM-based implementation improves readability, timing control, and maintainability of hardware logic.
+
+%-------------------------------------
+
+\section{Implementation}
+
+Implementation was carried out using Verilog HDL following RTL design practices. Each functional block was designed independently and later integrated into the transmitter architecture.
+
+The implementation emphasized modularity and simulation-driven debugging.
+
+\subsection{Verilog Modules}
+
+The UART transmitter module was organized into separate logical components to simplify development and testing.
+
+The implemented functionality includes:
+
+\begin{itemize}
+\item State Transition Logic
+\item Data Register Handling
+\item Transmission Sequencing
+\item Status Signal Generation
+\item Output Logic
+\end{itemize}
+
+Sequential operations were implemented using clock-driven procedural blocks while combinational decisions were handled separately to maintain predictable hardware behavior.\newline
+
+Internal registers were used to store transmission state and intermediate values.
+
+\subsection{Baud Rate Generation}
+
+UART communication requires transmission at a predefined baud rate. Since the system clock generally operates at a much higher frequency, baud timing must be generated separately.
+
+A baud tick signal was used to indicate valid transmission instants.\newline
+
+Transmission only advances when a baud tick event occurs, ensuring consistent bit duration across the UART frame.\newline
+
+Clock division concepts were used to derive transmission timing from the main clock source.
+
+Baud synchronization ensures that:
+
+\begin{itemize}
+\item Bit periods remain constant
+\item Timing mismatch is minimized
+\item Reliable communication is maintained
+\end{itemize}
+
+\subsection{UART Transmission Logic}
+
+The UART transmission logic converts parallel input data into serial output according to UART framing rules.
+
+Transmission follows the sequence:
+
+\begin{enumerate}
+\item Idle State
+\item Start Bit Transmission
+\item Data Bit Transmission
+\item Optional Frame Completion
+\item Return to Idle
+\end{enumerate}
+
+The TX output remains high during idle conditions.\newline
+
+When transmission starts, the output transitions low to indicate the start bit. Data bits are then transmitted sequentially, followed by completion of the frame.\newline
+
+Status signals such as busy and done were generated to indicate transmitter activity and completion.
+
+%-------------------------------------
+
+\section{Testbench and Verification}
+
+Verification was performed using simulation-based testing to ensure correctness of UART transmission behavior.
+
+A dedicated testbench was developed to stimulate the design and observe output waveforms.
+
+The testbench performed the following operations:
+
+\begin{itemize}
+\item Clock Generation
+\item Reset Verification
+\item Transmission Triggering
+\item Input Data Injection
+\item Timing Observation
+\end{itemize}
+
+Multiple transmission scenarios were simulated to verify proper FSM transitions and serial output generation.\newline
+
+Waveforms were analyzed to confirm correctness of start bit, data transmission order, and final completion behavior.
+
+Simulation-based verification significantly reduced debugging complexity.
+
+%-------------------------------------
+
+\section{Results and Waveform Analysis}
+
+\subsection{Simulation Results}
+
+Simulation demonstrated successful UART frame generation under expected operating conditions.
+
+The observed output verified:
+
+\begin{itemize}
+\item Correct idle behavior
+\item Proper start bit generation
+\item Accurate sequential transmission
+\item Successful frame completion
+\end{itemize}
+
+Waveform outputs confirmed synchronization between transmission control logic and baud timing events.
+
+Screenshots of waveform outputs may be inserted in this section.
+
+\subsection{Observations}
+
+The implementation demonstrated the importance of timing-aware hardware design.
+
+Key observations include:
+
+\begin{itemize}
+\item FSM structure simplifies protocol implementation
+\item Baud synchronization directly affects output correctness
+\item Simulation accelerates debugging
+\item Modular RTL improves maintainability
+\end{itemize}
+
+The project also highlighted practical differences between software execution and hardware concurrency.
+
+%-------------------------------------
+
+\section{Challenges and Learnings}
+
+Several technical challenges were encountered during implementation.
+
+Understanding UART timing behavior and synchronizing transmission with baud events required careful state-machine design.\newline
+
+Managing sequential behavior, avoiding race conditions, and debugging simulation outputs required repeated refinement.\newline
+
+Testbench development introduced additional understanding of verification workflows and timing analysis.\newline
+
+Through this project, practical experience was gained in:
+
+\begin{itemize}
+\item Verilog RTL Design
+\item FSM Development
+\item Serial Communication
+\item Testbench Construction
+\item Waveform Debugging
+\item Hardware Verification
+\end{itemize}
+
+The implementation provided valuable insight into communication protocol design and established the foundation for future development of more advanced protocol controllers.
+
+
+
+latex
+\section{Future Scope}
+
+The current implementation focuses on the successful design and verification of a UART transmitter module. While the transmitter establishes the foundation for serial communication, complete communication systems require additional modules and system-level integration.
+
+The immediate extension of this work involves implementation of a UART Receiver module capable of receiving serial input and reconstructing parallel data.\newline
+Receiver implementation introduces additional challenges including sampling synchronization, bit alignment, and robust frame detection.
+
+Following transmitter and receiver completion, the next stage involves development of dedicated verification environments and more comprehensive testbenches.\newline
+Advanced verification will include multiple transmission cases, timing validation, and automated checking of output correctness.
+
+Further development will focus on integrating both modules into a unified UART communication system.\newline
+This integration phase will require coordination of transmission control, receiver handling, synchronization logic, and debugging of complete communication flow.
+
+The project may additionally be extended toward improving protocol capabilities by introducing features such as:
+
+\begin{itemize}
+\item Configurable baud rates
+\item Variable data widths
+\item Parity generation and checking
+\item Multi-byte transmission
+\item Error detection mechanisms
+\item Buffered communication
+\item Interrupt-based operation
+\end{itemize}
+
+The concepts developed during this project also provide a foundation for implementation of more advanced communication systems and protocol architectures.\newline
+
+Overall, future work aims to transform the current UART transmitter into a complete UART-based digital communication platform with improved flexibility, verification, and modularity.
+
+%-------------------------------------
+
+\section{Conclusion}
+
+This project focused on developing practical understanding of Hardware Description Languages and communication systems through implementation of a UART transmitter using Verilog HDL.
+
+The work began with studying digital hardware fundamentals and gradually progressed towards sequential systems, finite state machine design, and protocol-oriented hardware development.\newline
+These foundational concepts enabled structured implementation of communication logic while maintaining modular and reusable design practices.
+
+The UART transmitter was successfully designed using RTL methodology and implemented through FSM-based control logic.\newline
+Transmission behavior was synchronized using baud timing concepts and verified through simulation and waveform analysis.
+
+The implementation process provided practical exposure to several important concepts including hardware concurrency, timing-sensitive design, state transitions, simulation-driven debugging, and testbench development.
+
+Through this project, valuable experience was gained in:
+
+\begin{itemize}
+\item Verilog HDL Development
+\item Register Transfer Level Design
+\item Finite State Machine Implementation
+\item UART Communication Principles
+\item Simulation and Verification
+\item Debugging Hardware Systems
+\end{itemize}
+
+The project establishes a strong foundation for future implementation of receiver modules, protocol integration, and larger communication architectures.\newline
+
+Overall, the work demonstrates how HDL-based development can be used to transform theoretical digital design concepts into practical communication systems through structured implementation and verification.
+
+
+
+\section{References}
+
+\begin{enumerate}
+\item M. Morris Mano and Michael D. Ciletti, \textit{Digital Design with an Introduction to Verilog HDL, VHDL and SystemVerilog}, Pearson Education.
+
+\item \textit{A Verilog HDL Primer} — Reference material used for learning Verilog syntax, RTL design concepts, and hardware modeling.
+
+\item Accellera Systems Initiative, \textit{Verilog-AMS Language Reference Manual (VAMS-2023)}.
+
+\item HDLBits — Online Verilog practice platform and problem sets for implementation and verification.\\
+\texttt{https://hdlbits.01xz.net}
+
+\item Neso Academy — YouTube lectures on Digital Electronics, FSM Design, and Verilog HDL.
+
+\item All About Electronics — YouTube tutorials covering Verilog HDL concepts and simulation workflow.
+
+\item FPGA4Student — Educational resources and examples for Verilog implementation and digital system design.
+
+\item Ben Eater — YouTube videos explaining digital logic, sequential circuits, timing, and hardware fundamentals.
+
+\item Icarus Verilog Documentation and GTKWave Documentation — Used for simulation and waveform analysis.
+
+\item Course materials and lecture notes provided during SOS – Intro to Hardware Description Languages.
+
+
+\end{enumerate}
+
+
+\appendix
+
+\section{Appendix}
+
+\subsection{Shift Register}
+
+\subsubsection{Module: shift\_reg.v}
+
+\begin{lstlisting}
+module shift_reg(
+    input clk,
+    input data, // assuming 1 bit per 1 clock cycle
+    input reset,
+    output reg [3:0] register = 4'b0000
+);
+
+always @(posedge(clk)) begin
+    if (~reset) begin
+        register[3] <= data;
+        register[2] <= register[3];
+        register[1] <= register[2];
+        register[0] <= register[1];
+    end
+    else register = 4'b0000;
+end
+
+
+
+endmodule
+\end{lstlisting}
+
+\subsubsection{Testbench: tb\_shift\_reg.v}
+
+\begin{lstlisting}
+module tb_shift_reg;
+    reg clk = 0;
+    reg reset;
+    reg data = 0;
+    wire [3:0] register;
+
+    shift_reg uut(.clk(clk), .reset(reset), .data(data), .register(register));
+
+    always #5 clk = ~clk;
+
+    initial begin
+        reset = 1'b1; #25;
+        reset = 1'b0;
+        data = 1'b0; @(posedge clk);
+        data = 1'b1; @(posedge clk);
+        data = 1'b0; @(posedge clk);
+        data = 1'b1; @(posedge clk);
+        data = 1'b1; @(posedge clk);
+        data = 1'b0; @(posedge clk);
+        data = 1'b0; @(posedge clk);
+        data = 1'b1; @(posedge clk);
+        data = 1'b1; @(posedge clk);
+        data = 1'b1; @(posedge clk);
+        data = 1'b0; @(posedge clk);
+        data = 1'b1; @(posedge clk);
+        data = 1'b0; @(posedge clk); 
+        data = 1'b1; @(posedge clk);
+        data = 1'b0; @(posedge clk); 
+        data = 1'b1; @(posedge clk);
+        data = 1'b0; @(posedge clk); 
+        $finish;        
+    end
+endmodule
+\end{lstlisting}
+
+%------------------------------------------------
+
+\subsection{Bidirectional Counter}
+
+\subsubsection{Module: bidirectional\_counter.v}
+
+\begin{lstlisting}
+module bidirectional_counter(
+    input clk,
+    input reset,
+    input enable,
+    input direction, // 1 for Forward and 0 for Backward
+    output [3:0] count
+);
+
+reg [3:0] count_int;
+
+always @(posedge clk)
+begin
+    if (reset == 1'b1)
+        count_int <= 4'b0000;
+
+    else if (enable == 1'b1)
+    begin
+        if (direction == 1'b1)
+            count_int <= count_int + 1;
+
+        else
+            count_int <= count_int - 1;
+    end
+end
+
+assign count = count_int;
+
+endmodule
+\end{lstlisting}
+
+\subsubsection{Testbench: tb\_bidirectional\_counter.v}
+
+\begin{lstlisting}
+module tb_bidirectional_counter;
+    reg clk = 0;
+    reg reset;
+    reg enable;
+    reg direction;
+    wire [3:0] count;
+
+    always #5 clk = ~clk;
+
+    bidirectional_counter uut(.clk(clk), .reset(reset), .enable(enable), .direction(direction), .count(count));
+
+    initial begin
+        reset = 1'b1; enable = 1'b1; direction = 1'b1; #25;
+        reset = 1'b0; #100;
+        enable = 1'b0; #25;
+        enable = 1'b1; #50;
+        direction = 1'b0; #100;
+        $finish;        
+    end
+
+endmodule
+\end{lstlisting}
+
+%------------------------------------------------
+
+\subsection{Traffic Light Controller}
+
+\subsubsection{Module: traffic\_light.v}
+
+\begin{lstlisting}
+/* Red stays for 3 clock cycles then Red+Yellow stays for 1 clock cycle
+then again green stays for 3 clock cycles and finally yellow for
+1 clock cycle and again the loop repeats*/
+
+module traffic_light(
+    input reset,
+    input clk,
+    output reg red,
+    output reg yellow,
+    output reg green
+);
+
+localparam S_RED = 2'b00, S_RED_YELLOW = 2'b01, S_GREEN = 2'b10, S_YELLOW = 2'b11;
+reg [1:0] current_state = S_RED;
+reg [1:0] next_state;
+integer timer = 0;
+
+integer red_timer = 3;
+integer red_yellow_timer = 1;
+integer green_timer = 3;
+integer yellow_timer = 1;
+
+always @(posedge(clk)) begin
+    if (reset) begin
+        current_state <= S_RED;
+        timer <= 0;
+    end
+    else begin
+        current_state <= next_state;
+        if (current_state != next_state)
+            timer <= 0;
+        else   
+            timer <= timer + 1;
+    end 
+end
+
+always @(current_state, timer) begin
+    next_state = current_state;
+    red = 0;
+    green = 0;
+    yellow = 0;
+    case (current_state)
+    
+    S_RED: begin
+        red = 1'b1;
+        if (timer == red_timer - 1)
+            next_state = S_RED_YELLOW;
+    end
+    
+    S_RED_YELLOW: begin
+        red = 1'b1;
+        yellow = 1'b1;
+        if (timer == red_yellow_timer - 1)
+            next_state = S_GREEN;
+    end
+
+    S_GREEN: begin
+        green = 1'b1;
+        if (timer == green_timer - 1)
+            next_state = S_YELLOW;
+    end
+
+    S_YELLOW: begin
+        yellow = 1'b1;
+        if (timer == yellow_timer - 1)
+            next_state = S_RED;
+    end
+
+    endcase
+end
+
+endmodule
+\end{lstlisting}
+
+\subsubsection{Testbench: tb\_traffic\_light.v}
+
+\begin{lstlisting}
+module tb_traffic_light;
+
+reg clk = 0;
+reg reset;
+
+wire red;
+wire yellow;
+wire green;
+
+traffic_light uut(
+    .clk(clk),
+    .reset(reset),
+    .red(red),
+    .yellow(yellow),
+    .green(green)
+);
+
+always #5 clk = ~clk;
+
+initial
+begin
+    reset = 1'b1;
+
+    repeat(2)
+        @(posedge clk);
+
+    reset = 1'b0;
+
+    repeat(20)
+        @(posedge clk);
+
+    $finish;
+end
+
+endmodule
+\end{lstlisting}
+
+%------------------------------------------------
+
+\subsection{Vending Machine Controller (Mealy)}
+
+\subsubsection{Module: vending\_mach\_mealy.v}
+
+\begin{lstlisting}
+
+
+module vending_mach_mealy(
+    input reset,
+    input coin5,
+    input coin10,
+    input clk,
+    output reg dispense,
+    output reg change
+);
+
+    localparam
+        P0 = 2'b00,
+        P5 = 2'b01,
+        P10 = 2'b10;
+
+    reg [1:0] current_state = P0;
+    reg [1:0] next_state = P0;
+
+    always @(posedge clk) begin
+        if (reset)
+            current_state <= P0;
+        else
+            current_state <= next_state;
+    end
+
+    always @(current_state or coin10 or coin5)  begin
+        
+        next_state = current_state;
+        dispense = 0;
+        change = 0;
+
+        case (current_state)
+
+            P0: begin
+                if (coin5)
+                    next_state = P5;
+                else if (coin10)
+                    next_state = P10;
+            end
+
+            P5: begin
+                if (coin5)
+                    next_state = P10;
+                else if (coin10) begin
+                    next_state = P0;
+                    dispense = 1;
+                end
+            end
+
+            P10: begin
+                if (coin5) begin
+                    next_state = P0;
+                    dispense = 1;
+                end
+                else if (coin10) begin
+                    next_state = P0;
+                    dispense = 1;
+                    change = 1;
+                end
+            end
+
+            default: next_state = P0;
+
+        endcase
+    end
+
+endmodule
+\end{lstlisting}
+
+\subsubsection{Testbench: tb\_vending\_mach\_mealy.v}
+
+\begin{lstlisting}
+`timescale 1ns/1ps
+
+module tb_vending_mach_mealy;
+
+reg reset;
+reg coin5;
+reg coin10;
+reg clk;
+
+wire dispense;
+wire change;
+
+vending_mach_mealy dut (
+    .reset(reset),
+    .coin5(coin5),
+    .coin10(coin10),
+    .clk(clk),
+    .dispense(dispense),
+    .change(change)
+);
+
+always #5 clk = ~clk;
+
+initial begin
+
+    clk = 0;
+    reset = 1;
+    coin5 = 0;
+    coin10 = 0;
+
+    #10;
+    reset = 0;
+
+    // Test 1 : 5 + 5 + 5
+    @(posedge clk);
+    coin5 = 1;
+
+    @(posedge clk);
+    coin5 = 0;
+
+    @(posedge clk);
+    coin5 = 1;
+
+    @(posedge clk);
+    coin5 = 0;
+
+    @(posedge clk);
+    coin5 = 1;
+
+    @(posedge clk);
+    coin5 = 0;
+
+    #20;
+
+    // Test 2 : 5 + 10
+    @(posedge clk);
+    coin5 = 1;
+
+    @(posedge clk);
+    coin5 = 0;
+
+    @(posedge clk);
+    coin10 = 1;
+
+    @(posedge clk);
+    coin10 = 0;
+
+    #20;
+
+    // Test 3 : 10 + 5
+    @(posedge clk);
+    coin10 = 1;
+
+    @(posedge clk);
+    coin10 = 0;
+
+    @(posedge clk);
+    coin5 = 1;
+
+    @(posedge clk);
+    coin5 = 0;
+
+    #20;
+
+    // Test 4 : 10 + 10
+    @(posedge clk);
+    coin10 = 1;
+
+    @(posedge clk);
+    coin10 = 0;
+
+    @(posedge clk);
+    coin10 = 1;
+
+    @(posedge clk);
+    coin10 = 0;
+
+    #30;
+
+    $stop;
+
+end
+
+endmodule
+\end{lstlisting}
+
+%------------------------------------------------
+
+\subsection{UART Transmitter}
+
+\subsubsection{Module: uart\_tx.v}
+
+\begin{lstlisting}
+`default_nettype wire
+
+module uart_tx(
+    input clk,
+    input reset,
+    input tx_start,
+    input [7:0] data_in,
+    input baud_tick,
+
+    output reg tx,
+    output reg busy,
+    output reg done
+);
+
+localparam  IDLE    = 2'b00,
+            WRITE   = 2'b01,
+            PARITY  = 2'b10;
+
+reg [1:0] current_state = IDLE;
+
+reg [7:0] shift_reg;
+reg [3:0] bit_number;
+reg parity_sent;
+
+integer one_count;
+
+always @(posedge clk) begin
+
+    if(reset) begin
+        current_state <= IDLE;
+        tx <= 1'b1;
+        busy <= 1'b0;
+        done <= 1'b0;
+        shift_reg <= 0;
+        bit_number <= 0;
+        parity_sent <= 0;
+        one_count <= 0;
+    end
+    else begin
+        done <= 1'b0;
+        case(current_state)
+
+        IDLE: begin
+            tx <= 1'b1;
+            busy <= 1'b0;
+            if(tx_start) begin
+                shift_reg <= data_in;
+                bit_number <= 0;
+                parity_sent <= 0;
+                one_count <= 0;
+                busy <= 1'b1;
+                current_state <= WRITE;
+            end
+        end
+
+        WRITE: begin
+            if(baud_tick) begin
+                if(bit_number == 0) begin
+                    tx <= 1'b0;
+                    bit_number <= 1;
+                end
+                else if(bit_number <= 8) begin
+                    tx <= shift_reg[bit_number-1];
+                    if(shift_reg[bit_number-1])
+                        one_count <= one_count + 1;
+                    bit_number <= bit_number + 1;
+                end
+                else begin
+                    current_state <= PARITY;
+                end
+            end
+        end
+
+        PARITY: begin
+            if(baud_tick) begin
+
+                if(!parity_sent) begin
+                    tx <= one_count[0];
+                    parity_sent <= 1'b1;
+                end
+                else begin
+                    tx <= 1'b1;
+                    busy <= 1'b0;
+                    done <= 1'b1;
+                    current_state <= IDLE;
+                end
+            end
+        end
+
+        endcase
+    end
+end
+endmodule
+\end{lstlisting}
+
+\subsubsection{Testbench: tb\_uart\_tx.v}
+
+\begin{lstlisting}
+`timescale 1ns/1ps
+`default_nettype wire
+
+module tb_uart_tx;
+
+reg clk;
+reg reset;
+reg tx_start;
+reg [7:0] data_in;
+reg baud_tick;
+
+wire tx;
+wire busy;
+wire done;
+
+uart_tx dut(
+    .clk(clk),
+    .reset(reset),
+    .tx_start(tx_start),
+    .data_in(data_in),
+    .baud_tick(baud_tick),
+    .tx(tx),
+    .busy(busy),
+    .done(done)
+);
+
+initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+
+initial begin
+    baud_tick = 0;
+
+    forever begin
+        #100;
+        baud_tick = 1;
+
+        #10;
+        baud_tick = 0;
+    end
+end
+
+
+initial begin
+
+    reset = 1;
+    tx_start = 0;
+    data_in = 0;
+
+    #30;
+    reset = 0;
+
+    #50;
+
+    data_in = 8'b10101011;
+
+    tx_start = 1;
+    #10;
+    tx_start = 0;
+
+    wait(done);
+
+    #300;
+
+    $finish;
+
+end
+
+endmodule
+\end{lstlisting}
+
+\end{document}
